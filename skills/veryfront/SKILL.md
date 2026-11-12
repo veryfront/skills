@@ -8,7 +8,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: veryfront
-  version: "0.5.0"
+  version: "0.5.1"
   homepage: https://veryfront.com
   docs: https://veryfront.com/docs
 ---
@@ -49,8 +49,8 @@ and the docs change every week, so do not work from memory.
    chat user to run a command.
 5. Only a person can sign in, approve access, connect an app, buy credits, invite people or revoke
    access. Ask once, then wait. Never work around it.
-6. The CLI and SDK read `VERYFRONT_API_TOKEN` (and the SDK `VERYFRONT_API_URL`), not
-   `VERYFRONT_API_KEY`.
+6. The API key goes in `VERYFRONT_API_KEY` (and the SDK's base URL in `VERYFRONT_API_URL`).
+   `VERYFRONT_API_TOKEN` is deprecated: do not set it or tell users to.
 7. Evals and Cloud commands need a linked project: `veryfront.json`, or `VERYFRONT_PROJECT_SLUG`.
 8. Verify before you report: run it and report only what you saw. There is no way yet to ask a local
    agent a question without a browser; until there is, say what you could not check. Never
