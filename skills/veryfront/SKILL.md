@@ -8,7 +8,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: veryfront
-  version: "0.5.1"
+  version: "0.5.3"
   homepage: https://veryfront.com
   docs: https://veryfront.com/docs
 ---
@@ -20,17 +20,21 @@ and the docs change every week, so do not work from memory.
 
 ## Find the page
 
-1. Read https://veryfront.com/docs/llms.txt and pick the section for the task. Each section has its
-   own index at `<section>/llms.txt`; read that, not the whole site.
+1. Read https://veryfront.com/docs/llms.txt. It lists the guides and links the Code, Cloud and API
+   Reference indexes. Framework files (agents, tools, workflows, evals in code) are under Code. CLI
+   commands, MCP tools, REST and the SDK are in the API Reference,
+   https://veryfront.com/docs/reference/llms.txt. Read the index you need, not the whole site.
 2. Read the page as Markdown: add `.md` to its URL. Do its "Before you start" steps first.
 3. In a Veryfront project, read `AGENTS.md` at the project root first.
+4. If the guides do not answer it, open the Code or API Reference index before you answer. If the
+   docs still do not cover it, say so. Do not fill the gap from memory.
 
 ## Choose how to act
 
 - **You have a terminal:** use the CLI, `npx veryfront <command>`. `npx veryfront doctor` and
   `npx veryfront whoami` show where you stand.
 - **No terminal:** use the Veryfront MCP server, https://api.veryfront.com/mcp. An app's tools
-  (Gmail, Notion…) are only on the project's server, `https://api.veryfront.com/projects/<slug>/mcp`.
+  (Gmail, Notion…) are only on the project's server, `https://api.veryfront.com/projects/<project ID or slug>/mcp`.
 - **Code the user ships** calls Veryfront through the `veryfront` packages or the AI Gateway, as the
   page shows.
 - **Live state** (projects, agents, runs, connections, models) comes from the CLI or MCP, never from
@@ -41,8 +45,8 @@ and the docs change every week, so do not work from memory.
 1. Prompts never reach you: pass every choice as a flag (`--template ai-agent`, `pull --yes`). If a
    choice has no flag, ask the user.
 2. An app needs a model: `npx veryfront login` (the AI Gateway) or a provider key such as
-   `OPENAI_API_KEY`. A set provider key bypasses the gateway. With neither, the app starts and chat
-   fails.
+   `OPENAI_API_KEY`. Signed in, the gateway is used unless the agent names a `<provider>/<model>`
+   you hold a key for. With neither, the app starts and chat fails.
 3. Take model ids from the live catalog.
 4. Connect apps the way the user works: in a terminal, `npx veryfront integration connect <app>
    --project <slug>`, then the user approves in the browser; in a chat, the Connect card. Never tell a
@@ -51,7 +55,8 @@ and the docs change every week, so do not work from memory.
    access. Ask once, then wait. Never work around it.
 6. The API key goes in `VERYFRONT_API_KEY` (and the SDK's base URL in `VERYFRONT_API_URL`).
    `VERYFRONT_API_TOKEN` is deprecated: do not set it or tell users to.
-7. Evals and Cloud commands need a linked project: `veryfront.json`, or `VERYFRONT_PROJECT_SLUG`.
+7. Cloud commands and gateway evals need a linked project: `pull` or `push` writes
+   `.veryfront/project.json`, or set `VERYFRONT_PROJECT_SLUG`. `veryfront.json` is legacy.
 8. Verify before you report: run it and report only what you saw. There is no way yet to ask a local
    agent a question without a browser; until there is, say what you could not check. Never
    invent a key, id or URL.
