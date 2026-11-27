@@ -1,0 +1,46 @@
+name: References
+
+# The skill's references/ are copies of docs pages. Every day, regenerate them from the live docs and open
+# (or update) one pull request when a page changed, so drift becomes a reviewable diff instead of stale advice.
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: references
+  cancel-in-progress: true
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the references against the docs
+        id: check
+        run: |
+          if node scripts/generate-references.mjs --check; then echo "drift=false" >> "$GITHUB_OUTPUT"; else echo "drift=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Regenerate and open a pull request
+        if: steps.check.outputs.drift == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/generate-references.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B references/update
+          git add skills/veryfront
+          git commit -m "Update the references from the docs"
+          git push --force origin references/update
+          if ! gh pr view references/update --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr create --head references/update --base main \
+              --title "Update the references from the docs" \
+              --body "The docs changed since the references were generated. Review the diff, bump \`metadata.version\` in SKILL.md, and merge."
+          fi
