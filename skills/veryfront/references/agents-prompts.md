@@ -1,4 +1,4 @@
-<!-- Generated from https://veryfront.com/docs/agents/prompts.md (sha256 e04572596c03f0295fa7a5adf75352c288f6c85ffb9385dd8a79dd43ec100da4). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/agents/prompts.md (sha256 f0db6ce582ca6a1ea4e6059f94b010b9c47b0b6f0ed5fb10184e1a95876bfa85). Do not edit: run scripts/generate-references.mjs. -->
 # Write instructions
 
 Change how an agent answers by editing its instructions, which the model reads on every reply: who the agent is, what it helps with and how it replies. In code they are the agent's `system`.
@@ -71,7 +71,7 @@ ask: Can I get a refund on an order I placed yesterday?
 expect: 5 business days
 ```
 
-**API**
+**REST**
 
 1. Set `PROJECT` to your project's ID ([Find your IDs](https://veryfront.com/docs/authentication/api-keys.md#find-your-ids)): `export PROJECT=<id>`.
 2. Replace the instructions of your agent, here `support`, with your [API key](https://veryfront.com/docs/authentication/api-keys.md). Each `\n` starts a new line:
@@ -92,16 +92,6 @@ EOF
 ```bash
 curl https://api.veryfront.com/projects/$PROJECT/agents/support \
   -H "Authorization: Bearer $VERYFRONT_API_KEY"
-```
-
-### Try it in a sandbox
-
-```playground
-step: Set PROJECT | export PROJECT=$VERYFRONT_PROJECT_ID
-step: Before you start: an agent | curl -X POST https://api.veryfront.com/projects/$PROJECT/agents -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"id": "support", "name": "Support assistant", "system_prompt": "Answer customer questions about orders and refunds. Keep replies to two sentences."}'
-step: Replace the instructions | curl -X PUT https://api.veryfront.com/projects/$PROJECT/agents/support -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"system_prompt": "You are the support assistant for an online shop.\nHelp with orders, deliveries and refunds only. For anything else, say you can only help with orders.\nReply in at most two short sentences, in plain words.\nRefunds reach the customer'\''s card within 5 business days. Never promise sooner.\nEnd every reply with \"Anything else?\""}'
-check: curl https://api.veryfront.com/projects/$PROJECT/agents/support -H "Authorization: Bearer $VERYFRONT_API_KEY"
-expect: Anything else?
 ```
 
 ## With MCP

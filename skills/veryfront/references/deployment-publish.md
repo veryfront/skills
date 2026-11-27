@@ -1,4 +1,4 @@
-<!-- Generated from https://veryfront.com/docs/deployment/publish.md (sha256 fc7b56bc41478ee9fb7c574ca72b7c9e49433616c2036f8e7d9b18d274cc970d). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/deployment/publish.md (sha256 16b65fd76a2ccdaca206c861593a50b06f3f6b48a7907abab36b7211b2e73917). Do not edit: run scripts/generate-references.mjs. -->
 # Publish
 
 Publishing makes a [release](https://veryfront.com/docs/concepts/project-lifecycle.md#releases) from a branch, a frozen copy of its files, and deploys it to an environment.
@@ -31,7 +31,7 @@ npx veryfront deploy
 4. Click **Deploy** in the popover.
 5. Open **Deployment** > **Deployments**. You should now see a deployment on Production in the list.
 
-**API**
+**REST**
 
 1. Set `PROJECT` to your project's ID ([Find your IDs](https://veryfront.com/docs/authentication/api-keys.md#find-your-ids)): `export PROJECT=<id>`.
 2. Create a release from `main` with your [API key](https://veryfront.com/docs/authentication/api-keys.md):
@@ -73,20 +73,6 @@ curl -X POST https://api.veryfront.com/projects/$PROJECT/deployments \
 ```bash
 curl https://api.veryfront.com/projects/$PROJECT/deployments \
   -H "Authorization: Bearer $VERYFRONT_API_KEY"
-```
-
-### Try it in a sandbox
-
-```playground
-step: Create a project | npm create -y veryfront@latest support-desk -- --template minimal --yes
-step: Push it | cd support-desk && npx veryfront push
-step: Set PROJECT | export PROJECT=$VERYFRONT_PROJECT_ID
-step: Create a release | export RELEASE_ID=$(curl -s -X POST https://api.veryfront.com/projects/$PROJECT/releases -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"branch_reference":"main"}' | jq -r .id)
-step: Wait until it is ready | until curl -s https://api.veryfront.com/projects/$PROJECT/releases/$RELEASE_ID -H "Authorization: Bearer $VERYFRONT_API_KEY" | jq -e '.asset_manifest.state == "ready"'; do sleep 3; done
-step: Set ENVIRONMENT_ID | export ENVIRONMENT_ID=$(curl -s https://api.veryfront.com/projects/$PROJECT -H "Authorization: Bearer $VERYFRONT_API_KEY" | jq -r '.environments[] | select(.name == "production") | .id')
-step: Deploy the release | curl -X POST https://api.veryfront.com/projects/$PROJECT/deployments -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d "{\"release_id\":\"$RELEASE_ID\",\"environment_id\":\"$ENVIRONMENT_ID\"}"
-check: curl https://api.veryfront.com/projects/$PROJECT/deployments -H "Authorization: Bearer $VERYFRONT_API_KEY"
-expect: "release_id"
 ```
 
 ### Troubleshooting

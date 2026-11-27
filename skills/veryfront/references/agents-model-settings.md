@@ -1,4 +1,4 @@
-<!-- Generated from https://veryfront.com/docs/agents/model-settings.md (sha256 801e298d85ef845a58dff133a31dc3074892b69e834acafcb1a37d3a68133be5). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/agents/model-settings.md (sha256 3491aaa726787b3515b60242963925b2a06d2374f5bc7ae2fc6a87b4f87f19e6). Do not edit: run scripts/generate-references.mjs. -->
 # Tune an agent’s model settings
 
 Cap the model calls an agent makes for one reply, turn its thinking off and set how creative it is.
@@ -47,18 +47,7 @@ export default agent({
 4. Pick Support assistant.
 5. Ask "Can I get a refund on an order I placed yesterday?". You should now see the agent reply.
 
-### Try it in a sandbox
-
-```playground
-step: Create a project | npm create -y veryfront@latest support-desk -- --template ai-agent --yes
-step: Set them on the agent | cd support-desk && mkdir -p agents && printf '%s\n' 'import { agent } from "veryfront/agent";' '' 'export default agent({' '  id: "support",' '  name: "Support assistant",' '  model: "anthropic/claude-haiku-4-5-20251001",' '  thinking: { enabled: false },' '  temperature: 0.5,' '  maxSteps: 5,' '  system: "Answer customer questions about orders and refunds. Keep replies to two sentences.",' '});' > agents/support.ts
-step: Start the project | npm run dev
-agent: support
-ask: Can I get a refund on an order I placed yesterday?
-expect: refund
-```
-
-**API**
+**REST**
 
 1. Set `PROJECT` to your project's ID ([Find your IDs](https://veryfront.com/docs/authentication/api-keys.md#find-your-ids)): `export PROJECT=<id>`.
 2. Set the settings of your agent, here `support`, with your [API key](https://veryfront.com/docs/authentication/api-keys.md). Only the fields you send change:
@@ -75,16 +64,6 @@ curl -X PUT https://api.veryfront.com/projects/$PROJECT/agents/support \
 ```bash
 curl https://api.veryfront.com/projects/$PROJECT/agents/support \
   -H "Authorization: Bearer $VERYFRONT_API_KEY"
-```
-
-### Try it in a sandbox
-
-```playground
-step: Set PROJECT | export PROJECT=$VERYFRONT_PROJECT_ID
-step: Before you start: an agent | curl -X POST https://api.veryfront.com/projects/$PROJECT/agents -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"id": "support", "name": "Support assistant", "system_prompt": "Answer customer questions about orders and refunds. Keep replies to two sentences."}'
-step: Set the settings | curl -X PUT https://api.veryfront.com/projects/$PROJECT/agents/support -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"model": "anthropic/claude-haiku-4-5-20251001", "thinking": {"enabled": false}, "temperature": 0.5, "max_steps": 5}'
-check: curl -s https://api.veryfront.com/projects/$PROJECT/agents/support -H "Authorization: Bearer $VERYFRONT_API_KEY" | jq -c '{max_steps, temperature, thinking}'
-expect: {"max_steps":5,"temperature":0.5,"thinking":{"enabled":false}}
 ```
 
 ## With MCP

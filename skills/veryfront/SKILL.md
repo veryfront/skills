@@ -33,13 +33,16 @@ and the docs change every week, so do not work from memory.
    | Add a tool to an agent | `references/agents-tools.md` |
    | Add a skill to an agent | `references/agents-skills.md` |
    | Choose an integration's tools for an agent | `references/agents-integration-tools.md` |
-   | Create a team account, invite people to it | `references/account-team.md` |
+   | Create a team account | `references/account-create-account.md` |
+   | Invite someone to the account | `references/account-team.md` |
    | Account roles | `references/account-roles.md` |
-   | Give someone project access, change their project role | `references/authentication-project-users.md` |
-   | Revoke a key or an invitation, remove an account member | `references/authentication-revoke-access.md` |
+   | Give someone project access, change their project role, remove them | `references/authentication-project-users.md` |
+   | Revoke an API key | `references/authentication-revoke-access.md` |
+   | Revoke an account invitation | `references/authentication-revoke-invitation.md` |
+   | Remove an account member | `references/authentication-remove-member.md` |
    | Create a project | `references/projects-create-project.md` |
    | Answer a form an agent waits on | `references/agents-answer-input-request.md` |
-   | Connect an app | `references/integrations-connect-app.md` |
+   | Connect an integration (an app such as Slack or Gmail) | `references/integrations-connect-app.md` |
    | Schedule a run | `references/orchestration-schedules.md` |
    | Knowledge an agent answers from | `references/agents-knowledge.md` |
    | What a run cost | `references/observability-run-cost.md` |
@@ -47,7 +50,8 @@ and the docs change every week, so do not work from memory.
    | Publish a release | `references/deployment-publish.md` |
    | An approval before a workflow step | `references/orchestration-approvals.md` |
    | An agent's max steps, thinking and temperature | `references/agents-model-settings.md` |
-   | Spend limits | `references/account-spend-limits.md` |
+   | An API key's spend limit | `references/account-spend-limits.md` |
+   | A person's spend limit | `references/account-person-spend-limit.md` |
    | Where files go in a project | `references/code-guides-project-structure.md` |
    | Pages, layouts and dynamic routes | `references/code-guides-pages-and-routing.md` |
    | API routes | `references/code-guides-api-routes.md` |

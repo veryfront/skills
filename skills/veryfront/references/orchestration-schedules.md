@@ -1,4 +1,4 @@
-<!-- Generated from https://veryfront.com/docs/orchestration/schedules.md (sha256 8dc1a6f0d5061741484c997972aa5f2aec2ff9b985ced16e13ea92626b87070c). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/orchestration/schedules.md (sha256 4b77b398e74cb6a125a23b4e8a703df1fab300f588bf228b6aef1b147a74627f). Do not edit: run scripts/generate-references.mjs. -->
 # Schedule a run
 
 A schedule starts a [run](https://veryfront.com/docs/concepts/runs.md) of an agent, task or workflow at set times.
@@ -79,7 +79,7 @@ check: npx veryfront schedule run weekday-standup
 expect: "status": "completed"
 ```
 
-**API**
+**REST**
 
 1. Set `PROJECT` to your project's ID ([Find your IDs](https://veryfront.com/docs/authentication/api-keys.md#find-your-ids)): `export PROJECT=<id>`.
 2. Set `AGENT_ID` to your agent's ID: `export AGENT_ID=<id>`.
@@ -114,21 +114,6 @@ curl -X POST https://api.veryfront.com/runs \
 ```bash
 curl https://api.veryfront.com/runs/$RUN_ID \
   -H "Authorization: Bearer $VERYFRONT_API_KEY"
-```
-
-### Try it in a sandbox
-
-```playground
-step: Add the Stand-up host agent | curl -fsS -X POST https://api.veryfront.com/projects/$VERYFRONT_PROJECT_ID/agents -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"id": "stand-up-host", "name": "Stand-up host", "system_prompt": "Write three short stand-up questions for the team: what they did, what they will do, what blocks them. Nothing else."}'
-step: Set PROJECT | export PROJECT=$VERYFRONT_PROJECT_ID
-step: Set AGENT_ID | export AGENT_ID=stand-up-host
-step: Create the schedule | curl -X POST https://api.veryfront.com/projects/$PROJECT/schedules -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{ "name": "Weekday stand-up", "target": { "kind": "agent", "id": "'$AGENT_ID'", "conversation_mode": "create_new" }, "schedule": "30 8 * * 1-5", "timezone": "UTC", "config": { "prompt": "Write today'"'"'s stand-up questions." } }' | tee schedule.json
-step: Set SCHEDULE_ID | export SCHEDULE_ID=$(jq -r .schedule.id schedule.json)
-step: Run it now | curl -X POST https://api.veryfront.com/runs -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{ "project_id": "'$PROJECT'", "source": { "type": "schedule", "id": "'$SCHEDULE_ID'" } }' | tee run.json
-step: Set RUN_ID | export RUN_ID=$(jq -r .id run.json)
-step: Wait until it is completed | until [ "$(curl -s https://api.veryfront.com/runs/$RUN_ID -H "Authorization: Bearer $VERYFRONT_API_KEY" | jq -r .status)" = completed ]; do sleep 3; done
-check: curl https://api.veryfront.com/runs/$RUN_ID -H "Authorization: Bearer $VERYFRONT_API_KEY"
-expect: "status":"completed"
 ```
 
 ## With MCP

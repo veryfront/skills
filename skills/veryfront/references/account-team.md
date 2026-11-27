@@ -1,58 +1,41 @@
-<!-- Generated from https://veryfront.com/docs/account/team.md (sha256 17c7d9dd90198b1ee98545469a63d0a110be4b45602bce0c751c93171c9b5f52). Do not edit: run scripts/generate-references.mjs. -->
-# Invite people
+<!-- Generated from https://veryfront.com/docs/account/team.md (sha256 24c24b768fc107cbc77e107c6eb065ce6761c704c078c3a92e2fdea5340d15bd). Do not edit: run scripts/generate-references.mjs. -->
+# Invite someone to the account
 
-Create a team account to share projects, then invite people to the whole account or to one project.
+Invite someone to your team account, and they see its projects as a **Member** or an **Admin**.
 
 ## Before you start
 
-You need a Veryfront account. [Sign in](/sign-in) or create one.
+You need a team account where you are an owner or admin. See [Create a team account](https://veryfront.com/docs/account/create-account.md).
 
-## Create a team account
-
-**Studio**
-
-1. Open the account menu at the top of the sidebar.
-2. Click **Create account**.
-3. Enter `Northwind Studio` as the **Name**.
-4. Click **Create account**.
-5. Open **Account settings** > **Members**. You should now see yourself listed as **Owner**.
-
-**API**
-
-1. Create the account with your [API key](https://veryfront.com/docs/authentication/api-keys.md):
-
-```bash
-curl -X POST https://api.veryfront.com/accounts \
-  -H "Authorization: Bearer $VERYFRONT_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"name": "Northwind Studio"}'
-```
-
-2. Set `ACCOUNT_ID` to the `id` in the response: `export ACCOUNT_ID=<id>`.
-3. List its members. You should now see yourself listed as `owner`:
-
-```bash
-curl https://api.veryfront.com/accounts/$ACCOUNT_ID/members \
-  -H "Authorization: Bearer $VERYFRONT_API_KEY"
-```
+Each person takes a seat ([Buy more seats](https://veryfront.com/docs/account/seats.md)).
 
 ## Invite someone to the account
 
 **Studio**
 
-1. In **Members**, click **Invite member**.
-2. Enter `maya@example.com` as the **Email**.
-3. Pick **Member** as the **Role**.
-4. Click **Invite**.
-5. Maya opens the emailed link.
-6. Maya clicks **Accept**.
-7. Open **Members**. You should now see Maya listed as **Member**.
+1. Open **Account settings** > **Members**.
+
+2. Click **Invite member**.
+
+3. Enter `maya@example.com` as the **Email**.
+
+4. Pick **Member** as the **Role**.
+
+   ![The Invite member dialog with maya@example.com as the Email and Member as the Role](/docs-assets/platform/guides/account/invite-member.png "docs-screenshot:640x396")
+
+5. Click **Invite**.
+
+6. Maya opens the emailed link.
+
+7. Maya clicks **Accept**.
+
+8. Open **Members**. You should now see Maya listed as **Member**.
 
 ### Troubleshooting
 
 **If Studio says "You have used up all your seats. Upgrade to continue."**, the Free plan has one seat. Click **Upgrade plan**.
 
-**API**
+**REST**
 
 1. Set `ACCOUNT_ID` to your account's id, the part after `/accounts/` in its Studio settings address: `export ACCOUNT_ID=<id>`.
 2. Invite a `member` or an `admin`:
@@ -71,24 +54,12 @@ curl https://api.veryfront.com/accounts/$ACCOUNT_ID/invitations \
   -H "Authorization: Bearer $VERYFRONT_API_KEY"
 ```
 
-## Invite someone to a project
-
-**Studio**
-
-1. In your project, click **Invite** in the top bar.
-2. Enter `maya@example.com` as the **Email address**.
-3. Pick **Editor** as the **Role**.
-4. Click **Send**. You should now see "Invitation sent" and Maya listed as Invited.
-
 ## With MCP
 
-1. Call `veryfront__create_account` with `{ "name": "Northwind Studio" }`.
-2. Call `veryfront__create_account_invitation` with `{ "account_id": "<the returned id>", "email": "maya@example.com", "role": "member" }`.
-3. Call `veryfront__list_account_invitations` with the same `account_id`.
-4. Call `veryfront__create_project_invitation` with `{ "project_reference": "my-project", "email": "maya@example.com", "role": "editor" }`. On the Free plan it answers "Collaboration requires pro tier or higher": the account needs a paid plan and a seat.
-5. Call `veryfront__list_account_members` with the same `account_id`. It worked when you are listed as `owner` and step 3 shows Maya as `pending`.
+1. Call `veryfront__create_account_invitation` with `{ "account_id": "<the account id>", "email": "maya@example.com", "role": "member" }`.
+2. Call `veryfront__list_account_invitations` with the same `account_id`. It worked when Maya is `pending`.
 
 ## Next steps
 
 * [Set roles](https://veryfront.com/docs/account/roles.md)
-* [Set spend limits](https://veryfront.com/docs/account/spend-limits.md)
+* [Give someone project access](https://veryfront.com/docs/authentication/project-users.md)

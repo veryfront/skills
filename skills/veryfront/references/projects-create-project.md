@@ -1,4 +1,4 @@
-<!-- Generated from https://veryfront.com/docs/projects/create-project.md (sha256 f21994fdf94d32265bc4c0bdcce9bbe85b14a90440393bb74ceb9d374e7b3a9c). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/projects/create-project.md (sha256 4203a8f16f1b8c5c45f35cbd8646c4c2442bf78cb33847ff02200709a216ffb8). Do not edit: run scripts/generate-references.mjs. -->
 # Create a project
 
 Start a [project](https://veryfront.com/docs/concepts/project-lifecycle.md#projects), which holds your agents, tools, files and deployments, in Studio, from your terminal or with the API.
@@ -45,7 +45,7 @@ npx veryfront up --yes
 3. Enter "Support desk" in **Name**.
 4. Click **Create project**. Studio opens the project. You should now see "Veryfront Agent" and `main` in the branch menu.
 
-**API**
+**REST**
 
 1. Create it with an [API key](https://veryfront.com/docs/authentication/api-keys.md) for all projects, not a project key. `templateSlug` starts it with the minimal website; leave it out for an empty project:
 

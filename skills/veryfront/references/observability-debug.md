@@ -1,4 +1,4 @@
-<!-- Generated from https://veryfront.com/docs/observability/debug.md (sha256 aeaaa691a54dc279e120cd5e26a91aa687d76b3ab757d7069f6cd4460f67c82a). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/observability/debug.md (sha256 42dcc5b0701c3be18d4c92bca1982f95cb177d42a3b2efee1e223969e5fec907). Do not edit: run scripts/generate-references.mjs. -->
 # Debug a run
 
 Find why a [run](https://veryfront.com/docs/concepts/runs.md) failed or is waiting from its page, which shows its input, model calls, events and errors.
@@ -19,7 +19,7 @@ You need a run. See [Start a run](https://veryfront.com/docs/orchestration/start
 
 **Code**
 
-1. [Sign in](https://veryfront.com/docs/start/authentication.md) to the CLI.
+1. [Sign in](https://veryfront.com/docs/start/sign-in.md) to the CLI.
 2. Set `PROJECT` to your project's ID ([Find your IDs](https://veryfront.com/docs/authentication/api-keys.md#find-your-ids)): `export PROJECT=<id>`.
 3. List the project's runs, newest first:
 
@@ -40,22 +40,7 @@ npx veryfront project runs get --run-id $RUN_ID
 npx veryfront project runs events --run-id $RUN_ID --query '{"event_type":["AGENT_RUN_REQUEST_ENQUEUED","MODEL_CALL_COMPLETED"],"limit":100}'
 ```
 
-### Try it in a sandbox
-
-```playground
-step: Set PROJECT | export PROJECT=$VERYFRONT_PROJECT_ID
-step: Add the support agent | curl -fsS -X POST https://api.veryfront.com/projects/$PROJECT/agents -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{ "id": "support", "name": "Support assistant", "system_prompt": "Answer customer questions about orders and refunds. Refunds take 5 business days. Keep replies to two sentences." }'
-step: Ask it a question | export CONVERSATION=$(curl -fsS -X POST https://api.veryfront.com/conversations -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{ "project_reference": "'$PROJECT'", "type": "chat", "title": "Refund question", "initial_message": { "role": "user", "parts": [{ "type": "text", "text": "How long does a refund take?" }] } }') && export CONVERSATION_ID=$(printf '%s' "$CONVERSATION" | jq -r .id) MESSAGE_ID=$(printf '%s' "$CONVERSATION" | jq -r .initial_message_id)
-step: Let the agent answer | curl -fsS -X POST https://api.veryfront.com/runs -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{ "project_id": "'$PROJECT'", "conversation_id": "'$CONVERSATION_ID'", "target": { "type": "agent", "id": "support" }, "input": { "agent_id": "support", "messages": [{ "id": "'$MESSAGE_ID'", "role": "user", "parts": [{ "type": "text", "text": "How long does a refund take?" }] }], "tools": [], "context": [] }, "config": { "agent_admission": { "mode": "project", "input_message_id": "'$MESSAGE_ID'" } }, "execution": { "runtime": { "type": "main_branch" } } }'
-step: Wait for the answer | for i in $(seq 60); do curl -s https://api.veryfront.com/projects/$PROJECT/runs -H "Authorization: Bearer $VERYFRONT_API_KEY" | grep -q '"status":"completed"' && break; sleep 3; done
-step: List the runs | npx veryfront project runs project-list --project-reference $PROJECT
-step: Set RUN_ID | export RUN_ID=$(npx veryfront project runs project-list --project-reference $PROJECT | jq -r '.data[0].id')
-step: Get the run | npx veryfront project runs get --run-id $RUN_ID
-check: npx veryfront project runs events --run-id $RUN_ID --query '{"event_type":["AGENT_RUN_REQUEST_ENQUEUED","MODEL_CALL_COMPLETED"],"limit":100}' | jq -r '.data[].event_type'
-expect: MODEL_CALL_COMPLETED
-```
-
-**API**
+**REST**
 
 1. Set `PROJECT` to your project's ID ([Find your IDs](https://veryfront.com/docs/authentication/api-keys.md#find-your-ids)): `export PROJECT=<id>`.
 2. List the project's runs, newest first, with your [API key](https://veryfront.com/docs/authentication/api-keys.md):
@@ -80,26 +65,18 @@ curl "https://api.veryfront.com/runs/$RUN_ID/events?event_type=AGENT_RUN_REQUEST
   -H "Authorization: Bearer $VERYFRONT_API_KEY"
 ```
 
-### Try it in a sandbox
+## Troubleshooting
 
-```playground
-step: Set PROJECT | export PROJECT=$VERYFRONT_PROJECT_ID
-step: Add the support agent | curl -fsS -X POST https://api.veryfront.com/projects/$PROJECT/agents -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{ "id": "support", "name": "Support assistant", "system_prompt": "Answer customer questions about orders and refunds. Refunds take 5 business days. Keep replies to two sentences." }'
-step: Ask it a question | export CONVERSATION=$(curl -fsS -X POST https://api.veryfront.com/conversations -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{ "project_reference": "'$PROJECT'", "type": "chat", "title": "Refund question", "initial_message": { "role": "user", "parts": [{ "type": "text", "text": "How long does a refund take?" }] } }') && export CONVERSATION_ID=$(printf '%s' "$CONVERSATION" | jq -r .id) MESSAGE_ID=$(printf '%s' "$CONVERSATION" | jq -r .initial_message_id)
-step: Let the agent answer | curl -fsS -X POST https://api.veryfront.com/runs -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{ "project_id": "'$PROJECT'", "conversation_id": "'$CONVERSATION_ID'", "target": { "type": "agent", "id": "support" }, "input": { "agent_id": "support", "messages": [{ "id": "'$MESSAGE_ID'", "role": "user", "parts": [{ "type": "text", "text": "How long does a refund take?" }] }], "tools": [], "context": [] }, "config": { "agent_admission": { "mode": "project", "input_message_id": "'$MESSAGE_ID'" } }, "execution": { "runtime": { "type": "main_branch" } } }'
-step: Wait for the answer | for i in $(seq 60); do curl -s https://api.veryfront.com/projects/$PROJECT/runs -H "Authorization: Bearer $VERYFRONT_API_KEY" | grep -q '"status":"completed"' && break; sleep 3; done
-step: List the runs | curl https://api.veryfront.com/projects/$PROJECT/runs -H "Authorization: Bearer $VERYFRONT_API_KEY"
-step: Set RUN_ID | export RUN_ID=$(curl -s https://api.veryfront.com/projects/$PROJECT/runs -H "Authorization: Bearer $VERYFRONT_API_KEY" | jq -r '.data[0].id')
-step: Get the run | curl https://api.veryfront.com/runs/$RUN_ID -H "Authorization: Bearer $VERYFRONT_API_KEY"
-check: curl -s "https://api.veryfront.com/runs/$RUN_ID/events?event_type=AGENT_RUN_REQUEST_ENQUEUED&event_type=MODEL_CALL_COMPLETED&limit=100" -H "Authorization: Bearer $VERYFRONT_API_KEY" | jq -r '.data[].event_type'
-expect: MODEL_CALL_COMPLETED
-```
+**If a run is Completed but the agent says a tool failed**, the tool's `TOOL_CALL_RESULT` event has the error: a tool error doesn't fail the run. Add a missing variable to the **Preview** environment ([Set variables](https://veryfront.com/docs/runtime/environments.md)): runs on the main branch read Preview's.
+
+**If a run stays Waiting after an integration's tool call**, the integration isn't connected: [connect it](https://veryfront.com/docs/integrations/connect-app.md), then ask again.
 
 ## With MCP
 
 1. Call `veryfront__list_project_runs` with `"project_reference": "my-project"`, your project's slug or ID. The newest run is first.
 2. Call `veryfront__get_run` with `"run_id"` set to the `id` of the run you want, from the list. It shows its `status`, input, output and usage. A failed run has its error.
 3. Call `veryfront__list_run_events` with the same `id` as `"run_id"`, `"event_type": ["AGENT_RUN_REQUEST_ENQUEUED", "MODEL_CALL_COMPLETED"]` and `"limit": 100`. It worked when `AGENT_RUN_REQUEST_ENQUEUED` comes first for an agent's run, with a `MODEL_CALL_COMPLETED` for each model call.
+4. To find a tool's error, call `veryfront__list_run_events` with the same `"run_id"` and `"event_type": ["TOOL_CALL_RESULT"]`. A result with `"isError": true` carries the tool's error: tell the user the cause and the fix from **Troubleshooting**.
 
 ## Next steps
 

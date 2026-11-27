@@ -1,4 +1,4 @@
-<!-- Generated from https://veryfront.com/docs/agents/skills.md (sha256 e6009a78312c3f9eae6d0851a23d147516ba9340d9c13d746bec321d7ce14adf). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/agents/skills.md (sha256 367518aada3fa755e273d17c73d82b8ca22264d17c31dcea5772c2309be2a4d8). Do not edit: run scripts/generate-references.mjs. -->
 # Add a skill
 
 Give an agent a skill: a reusable process it loads only when a request needs it. The skill's description tells the agent when.
@@ -17,7 +17,7 @@ You need an agent. See [Create an agent](https://veryfront.com/docs/agents/creat
 
 3. Click **Edit**.
 
-4. Under **Skills**, click **Add skill**.
+4. Under **Skills**, click **New skill**.
 
 5. Enter `split-bill` as the **Name**.
 
@@ -78,7 +78,7 @@ tool: veryfront__load_skill
 expect: £33.24
 ```
 
-**API**
+**REST**
 
 1. Set `PROJECT` to your project's ID ([Find your IDs](https://veryfront.com/docs/authentication/api-keys.md#find-your-ids)): `export PROJECT=<id>`.
 2. Create the skill with your [API key](https://veryfront.com/docs/authentication/api-keys.md). Its `name` is its ID:
@@ -110,17 +110,6 @@ curl -X PUT https://api.veryfront.com/projects/$PROJECT/agents/support \
 ```bash
 curl https://api.veryfront.com/projects/$PROJECT/agents/support \
   -H "Authorization: Bearer $VERYFRONT_API_KEY"
-```
-
-### Try it in a sandbox
-
-```playground
-step: Set PROJECT | export PROJECT=$VERYFRONT_PROJECT_ID
-step: Before you start: an agent | curl -X POST https://api.veryfront.com/projects/$PROJECT/agents -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"id": "support", "name": "Support assistant", "system_prompt": "Answer customer questions about orders and refunds. Keep replies to two sentences."}'
-step: Create the skill | curl -X POST https://api.veryfront.com/projects/$PROJECT/skills -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"name": "split-bill", "description": "Split a restaurant bill and its tip between people.", "instructions": "1. Add the tip to the bill.\n2. Divide the total by the number of people, rounding each share to the penny.\n3. Answer with the total and each person'\''s share."}'
-step: Give it to your agent | curl -X PUT https://api.veryfront.com/projects/$PROJECT/agents/support -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"skill_ids": ["split-bill"]}'
-check: curl https://api.veryfront.com/projects/$PROJECT/agents/support -H "Authorization: Bearer $VERYFRONT_API_KEY"
-expect: "skill_ids":["split-bill"]
 ```
 
 ## With MCP

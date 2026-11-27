@@ -1,4 +1,4 @@
-<!-- Generated from https://veryfront.com/docs/agents/create-agent.md (sha256 9a6a4db61ffc9acea0e3792e485485930d97a0d0e7084b3d2ef99b55be403320). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/agents/create-agent.md (sha256 67761f5d116e63f44522db7d8fa93214b7ba7e3c72193524ca677722e9bfa82a). Do not edit: run scripts/generate-references.mjs. -->
 # Create an agent
 
 Create an agent with a model, the instructions it follows on every reply and the tools it can use.
@@ -52,7 +52,7 @@ ask: Can I get a refund on an order I placed yesterday?
 expect: refund
 ```
 
-**API**
+**REST**
 
 1. Set `PROJECT` to your project's ID ([Find your IDs](https://veryfront.com/docs/authentication/api-keys.md#find-your-ids)): `export PROJECT=<id>`.
 2. Create the agent with your [API key](https://veryfront.com/docs/authentication/api-keys.md). Leave out `model` to use the project's default:
@@ -73,15 +73,6 @@ curl -X POST https://api.veryfront.com/projects/$PROJECT/agents \
 ```bash
 curl https://api.veryfront.com/projects/$PROJECT/agents/support \
   -H "Authorization: Bearer $VERYFRONT_API_KEY"
-```
-
-### Try it in a sandbox
-
-```playground
-step: Set PROJECT | export PROJECT=$VERYFRONT_PROJECT_ID
-step: Create the agent | curl -X POST https://api.veryfront.com/projects/$PROJECT/agents -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"id": "support", "name": "Support assistant", "system_prompt": "Answer customer questions about orders and refunds. Keep replies to two sentences."}'
-check: curl https://api.veryfront.com/projects/$PROJECT/agents/support -H "Authorization: Bearer $VERYFRONT_API_KEY"
-expect: Keep replies to two sentences.
 ```
 
 ## With MCP

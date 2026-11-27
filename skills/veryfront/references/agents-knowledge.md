@@ -1,4 +1,4 @@
-<!-- Generated from https://veryfront.com/docs/agents/knowledge.md (sha256 5e47fc40c5bcd4fb9511594554b6f227788bf7e4aa78725e65dc12399b6190e1). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/agents/knowledge.md (sha256 8e42fe09badd0fb4cfbbba546d7eca8c3705e92e3be6b51ea2054c4461d8929c). Do not edit: run scripts/generate-references.mjs. -->
 # Add knowledge
 
 Add a document to a project as knowledge, so an agent can search it and answer from it.
@@ -102,7 +102,7 @@ tool: search_knowledge
 expect: 45 days
 ```
 
-**API**
+**REST**
 
 1. Set `PROJECT` to your project's ID ([Find your IDs](https://veryfront.com/docs/authentication/api-keys.md#find-your-ids)): `export PROJECT=<id>`.
 2. Add the document under `knowledge/` with your [API key](https://veryfront.com/docs/authentication/api-keys.md). The `/` in its path is written `%2F`:
@@ -136,17 +136,6 @@ curl -X POST https://api.veryfront.com/projects/$PROJECT/knowledge/search \
   -d '{"query": "returns"}'
 ```
 
-### Try it in a sandbox
-
-```playground
-step: Set PROJECT | export PROJECT=$VERYFRONT_PROJECT_ID
-step: Before you start: an agent | curl -X POST https://api.veryfront.com/projects/$PROJECT/agents -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"id": "support", "name": "Support assistant", "system_prompt": "Answer customer questions about orders and refunds. Keep replies to two sentences."}'
-step: Add the document | curl -X PUT https://api.veryfront.com/projects/$PROJECT/files/knowledge%2Freturns-policy.md -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"content": "---\ntitle: Returns policy\ndescription: How long customers have to return an item, and when refunds arrive.\n---\n\nReturns are accepted within 45 days of delivery.\nRefunds are issued to the original payment method within 5 business days of approval.\n"}'
-step: Let your agent use it | curl -X PUT https://api.veryfront.com/projects/$PROJECT/agents/support -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"knowledge": true}'
-check: curl -X POST https://api.veryfront.com/projects/$PROJECT/knowledge/search -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"query": "returns"}'
-expect: "path":"knowledge/returns-policy.md"
-```
-
 ## With MCP
 
 `my-project` is your project's reference: its slug or its ID. Your agent here is `support`; `veryfront__list_agents` lists them.
@@ -166,5 +155,5 @@ expect: "path":"knowledge/returns-policy.md"
 
 ## Next steps
 
-* [Upload files](https://veryfront.com/docs/projects/uploads.md)
+* [Add an upload to knowledge](https://veryfront.com/docs/projects/upload-knowledge.md)
 * [Add a tool](https://veryfront.com/docs/agents/tools.md)

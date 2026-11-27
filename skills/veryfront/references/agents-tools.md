@@ -1,4 +1,4 @@
-<!-- Generated from https://veryfront.com/docs/agents/tools.md (sha256 2d7564730b9e81fcced0566a820d9bae6f835786f6817589dfec02b9108d86c1). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/agents/tools.md (sha256 49e35caf59f710387d298b9f5de7f18d8253d4f7f0a1c3e36a91a1dfe5e133bd). Do not edit: run scripts/generate-references.mjs. -->
 # Add a tool
 
 Give an agent a tool: a typed function it can call, which says what it needs and when to use it, and runs on the server.
@@ -17,7 +17,7 @@ You need an agent. See [Create an agent](https://veryfront.com/docs/agents/creat
 
 3. Click **Edit**.
 
-4. Under **Tools** > **Project tools**, click **Add tool**.
+4. Under **Tools** > **Project tools**, click **New tool**.
 
 5. Enter `get-time` as the **Tool ID**.
 
@@ -114,7 +114,7 @@ tool: get-time
 expect: Tokyo
 ```
 
-**API**
+**REST**
 
 1. Set `PROJECT` to your project's ID ([Find your IDs](https://veryfront.com/docs/authentication/api-keys.md#find-your-ids)): `export PROJECT=<id>`.
 2. Save the tool's source as `get-time.ts`, the file in the **Code** tab's step 1.
@@ -144,18 +144,6 @@ curl https://api.veryfront.com/projects/$PROJECT/agents/support \
   -H "Authorization: Bearer $VERYFRONT_API_KEY"
 ```
 
-### Try it in a sandbox
-
-```playground
-step: Set PROJECT | export PROJECT=$VERYFRONT_PROJECT_ID
-step: Before you start: an agent | curl -X POST https://api.veryfront.com/projects/$PROJECT/agents -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"id": "support", "name": "Support assistant", "system_prompt": "Answer customer questions about orders and refunds. Keep replies to two sentences."}'
-step: Save the tool's source | printf '%s\n' 'import { tool } from "veryfront/tool";' '' 'export default tool({' '  id: "get-time",' '  description: "Get the current time in a time zone, such as Asia/Tokyo.",' '  inputSchema: {' '    type: "object",' '    properties: {' '      timeZone: { type: "string", description: "An IANA time zone, such as Asia/Tokyo" },' '    },' '    required: ["timeZone"],' '    additionalProperties: false,' '  },' '  execute: async ({ timeZone }) => ({' '    time: new Date().toLocaleString("en-GB", { timeZone, dateStyle: "full", timeStyle: "short" }),' '  }),' '});' > get-time.ts
-step: Create the tool | jq -n --rawfile source get-time.ts '{id: "get-time", source: $source}' | curl -X POST https://api.veryfront.com/projects/$PROJECT/tools -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" --data-binary @-
-step: Give it to your agent | curl -X PUT https://api.veryfront.com/projects/$PROJECT/agents/support -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"tool_ids": ["get-time"]}'
-check: curl https://api.veryfront.com/projects/$PROJECT/agents/support -H "Authorization: Bearer $VERYFRONT_API_KEY"
-expect: "tool_ids":["get-time"]
-```
-
 ## With MCP
 
 `my-project` is your project's reference: its slug or its ID. Your agent here is `support`; `veryfront__list_agents` lists them.
@@ -167,4 +155,4 @@ expect: "tool_ids":["get-time"]
 ## Next steps
 
 * [Add a skill](https://veryfront.com/docs/agents/skills.md)
-* [Connect an app](https://veryfront.com/docs/integrations/connect-app.md)
+* [Connect an integration](https://veryfront.com/docs/integrations/connect-app.md)

@@ -24,10 +24,15 @@ const END = '<!-- references:end -->'
 
 const fileName = (page) => `${page.replaceAll('/', '-')}.md`
 
-// Relative docs links become absolute, so a reference read outside the site still resolves; a non-production
-// origin reads as veryfront.com, the address the published skill uses.
+// Relative docs links become absolute, so a reference read outside the site still resolves. A non-production
+// origin's host reads as veryfront.com, subdomains included (staging docs name api.veryfront.org), so the
+// published skill only names production addresses.
+const host = new URL(origin).host
+const prodHost = new URL(PROD).host
+const hostPattern = new RegExp(`(?<![\\w-])${host.replaceAll('.', '\\.')}(?![\\w-])`, 'g')
 function toProduction(text) {
-  return text.split(origin).join(PROD).replace(/\]\((\/docs[^)\s]*)\)/g, (_, path) => `](${PROD}${path})`)
+  const prodHosts = host === prodHost ? text : text.replace(hostPattern, prodHost)
+  return prodHosts.replace(/\]\((\/docs[^)\s]*)\)/g, (_, path) => `](${PROD}${path})`)
 }
 
 async function fetchPage(page) {

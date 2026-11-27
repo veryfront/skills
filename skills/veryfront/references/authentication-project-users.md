@@ -1,7 +1,7 @@
-<!-- Generated from https://veryfront.com/docs/authentication/project-users.md (sha256 c4fc253decebaca105ef1fa29a1ff48c8c456e0fb96ba848d266aa5ebcf268aa). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/authentication/project-users.md (sha256 dac2894d5c7d3ad8ee160c07230fb7afe279055145bc2f8f0a857201503e6815). Do not edit: run scripts/generate-references.mjs. -->
 # Give someone project access
 
-A project member works in one project, as an **Admin**, **Editor** or **Viewer** ([access](https://veryfront.com/docs/authentication.md)).
+A project member works in one project, as an **Admin**, **Editor** or **Viewer** ([access](https://veryfront.com/docs/start/authentication.md)).
 
 ## Before you start
 
@@ -16,16 +16,22 @@ The API needs a key from your personal **Account settings** > **API keys**, with
 **Studio**
 
 1. In your project, open **Project settings** > **Members**.
+
 2. Click **Invite member**.
+
 3. Enter `maya@example.com` as the **Email**.
+
 4. Pick **Editor** as the **Role**.
+
+   ![The Invite member dialog with maya@example.com as the Email and Editor as the Role](/docs-assets/platform/guides/authentication/invite-project-member.png "docs-screenshot:640x410")
+
 5. Click **Invite**. You should now see <maya@example.com> under **Pending invitations**, as Project editor. If she already uses Veryfront, you see "Added to project" and her under **Members**.
 
 ### Troubleshooting
 
 **If Studio says "You have used up all your seats. Upgrade to continue."**, click **Upgrade plan**.
 
-**API**
+**REST**
 
 1. Set `PROJECT` to your project's ID ([Find your IDs](https://veryfront.com/docs/authentication/api-keys.md#find-your-ids)): `export PROJECT=<id>`.
 2. Invite someone as an `admin`, `editor` or `viewer`; a current member's role changes. You should now see `"outcome": "invitation_created"`, or `"member_added"` with her `user_id` if she already uses Veryfront:
@@ -63,7 +69,7 @@ Her invitation stays pending until she accepts.
 2. Click **Revoke invitation**.
 3. Click **Revoke invitation** to confirm. You should now see **Invitation revoked**.
 
-**API**
+**REST**
 
 1. Set `INVITATION_ID` to the invitation's `id` from the list: `export INVITATION_ID=<id>`.
 2. Delete it:
@@ -91,7 +97,7 @@ Maya must be a member: she accepted, or already used Veryfront.
 3. Pick **Viewer** as the **Role**.
 4. Click **Update role**. You should now see her role read Project viewer.
 
-**API**
+**REST**
 
 1. Set `USER_ID` to Maya's `user_id`, from step 2 or the members list (add `&cursor=<page_info.next>` for more): `export USER_ID=<user_id>`.
 
@@ -117,7 +123,7 @@ curl -X PATCH https://api.veryfront.com/projects/$PROJECT/members/$USER_ID \
 2. Click **Remove user**.
 3. Click **Remove member**. You should now see Maya gone from **Members**.
 
-**API**
+**REST**
 
 1. Remove her. You should now see `{"ok": true}`:
 
@@ -138,5 +144,5 @@ curl -X DELETE https://api.veryfront.com/projects/$PROJECT/members/$USER_ID \
 
 ## Next steps
 
-* [Set spend limits](https://veryfront.com/docs/account/spend-limits.md)
+* [Limit a person's spend](https://veryfront.com/docs/account/person-spend-limit.md)
 * [Set roles](https://veryfront.com/docs/account/roles.md)

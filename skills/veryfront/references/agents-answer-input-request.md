@@ -1,11 +1,11 @@
-<!-- Generated from https://veryfront.com/docs/agents/answer-input-request.md (sha256 b129ea89a7e7a1ff791ea33c5e7de010e5739139558a27c0dfcdc7b1ef31b3bf). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/agents/answer-input-request.md (sha256 d355835cf1e91a95c05977691001ed745224e8b7ef48d5bc22871269264b4644). Do not edit: run scripts/generate-references.mjs. -->
 # Answer an agent’s input request
 
 When an agent pauses mid-reply on a form in chat, fill it in or approve it. The [run](https://veryfront.com/docs/concepts/runs.md) waits up to five minutes for your answer.
 
 ## Before you start
 
-You need an agent with the `veryfront__form_input` tool. Create Refund desk with the API tab of [Create an agent](https://veryfront.com/docs/agents/create-agent.md), using this body:
+You need an agent with the `veryfront__form_input` tool. Create Refund desk with the REST tab of [Create an agent](https://veryfront.com/docs/agents/create-agent.md), using this body:
 
 ```json
 {
@@ -30,9 +30,9 @@ You need an agent with the `veryfront__form_input` tool. Create Refund desk with
 8. Click the form's button, here "Submit refund request". You should now see the form close and the agent confirm the refund.
 9. Click the form's title, "Refund request details". You should now see your answers, Order number `A-1042` and Reason for refund `Damaged`.
 
-**API**
+**REST**
 
-1. Start a run: follow steps 1 to 5 of the API tab of [Chat with an agent](https://veryfront.com/docs/agents/chat.md), with `refunds` as `AGENT_ID` and "I want a refund." as the text. They set `PROJECT` and `RUN_ID`.
+1. Start a run: follow steps 1 to 5 of the REST tab of [Chat with an agent](https://veryfront.com/docs/agents/chat.md), with `refunds` as `AGENT_ID` and "I want a refund." as the text. They set `PROJECT` and `RUN_ID`.
 2. List the waiting runs, again every few seconds until yours is there. You should now see your `RUN_ID`:
 
 ```bash

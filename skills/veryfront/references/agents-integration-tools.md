@@ -1,11 +1,11 @@
-<!-- Generated from https://veryfront.com/docs/agents/integration-tools.md (sha256 6ff125fab47aa78bf63921d46de3e1864a2b380b198c8d18245e1728c1dd851e). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/agents/integration-tools.md (sha256 14fd56f77aefea710e02b3ed7fe00b953dd581beded0ef6dd58001ac6ba83a0f). Do not edit: run scripts/generate-references.mjs. -->
 # Choose an integration’s tools
 
 A connected integration gives an agent its tools, such as creating a file. The agent can call every tool you turn on, so tick only the ones it needs.
 
 ## Before you start
 
-You need an agent with no tools yet. See [Create an agent](https://veryfront.com/docs/agents/create-agent.md). An app other than Veryfront must be connected first.
+You need an agent with no tools yet. See [Create an agent](https://veryfront.com/docs/agents/create-agent.md). An integration other than Veryfront must be connected first.
 
 ## Choose the tools
 
@@ -45,14 +45,14 @@ tool: veryfront__create_file
 1. In your project, open **Agents**.
 2. Click your agent.
 3. Click **Edit**.
-4. Under **Tools** > **Connected apps**, turn on **Veryfront**. You should now see "All 38 tools" under **Veryfront**.
+4. Under **Tools** > **Integrations**, turn on **Veryfront**. You should now see "All 38 tools" under **Veryfront**.
 5. Click the options button on the **Veryfront** row.
 6. Click **Configure**.
 7. Click **Disable all**.
 8. Tick **Create file**.
 9. Click **Save**. You should now see **Tools** read `1 selected` on the agent's page.
 
-**API**
+**REST**
 
 These calls change the agent on the main branch. To change it on a preview branch, add `?source_target_kind=preview_branch&target_branch_id=$BRANCH_ID` to both URLs before you run them, where `$BRANCH_ID` is the branch's `id` from `GET /projects/$PROJECT/branches`.
 
@@ -73,16 +73,6 @@ curl https://api.veryfront.com/projects/$PROJECT/agents/support \
   -H "Authorization: Bearer $VERYFRONT_API_KEY"
 ```
 
-### Try it in a sandbox
-
-```playground
-step: Set PROJECT | export PROJECT=$VERYFRONT_PROJECT_ID
-step: Before you start: an agent | curl -X POST https://api.veryfront.com/projects/$PROJECT/agents -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"id": "support", "name": "Support assistant", "system_prompt": "Answer customer questions about orders and refunds. Keep replies to two sentences."}'
-step: Set the tools | curl -X PUT https://api.veryfront.com/projects/$PROJECT/agents/support -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -d '{"tool_ids": ["create_file"]}'
-check: curl https://api.veryfront.com/projects/$PROJECT/agents/support -H "Authorization: Bearer $VERYFRONT_API_KEY"
-expect: "tool_ids":["create_file"]
-```
-
 ## With MCP
 
 On a preview branch, pass `"source_target_kind": "preview_branch"` and the branch's ID as `target_branch_id` (`veryfront__list_branches` lists them) in the call below, or it changes the agent on the main branch.
@@ -92,5 +82,5 @@ On a preview branch, pass `"source_target_kind": "preview_branch"` and the branc
 
 ## Next steps
 
-* [Connect an app](https://veryfront.com/docs/integrations/connect-app.md)
+* [Connect an integration](https://veryfront.com/docs/integrations/connect-app.md)
 * [Add a tool](https://veryfront.com/docs/agents/tools.md)

@@ -1,4 +1,4 @@
-<!-- Generated from https://veryfront.com/docs/orchestration/approvals.md (sha256 aa0f544a8bd896a80d4e96d2568dc763d7ccb846698dd774eaf396a2e61d0ef3). Do not edit: run scripts/generate-references.mjs. -->
+<!-- Generated from https://veryfront.com/docs/orchestration/approvals.md (sha256 ab7e54a4ce26f651872df458b138b66b1abebbaac68f21fc445a49b87d677c7e). Do not edit: run scripts/generate-references.mjs. -->
 # Add approvals
 
 Pause a workflow at a `waitForApproval` step: its [run](https://veryfront.com/docs/concepts/runs.md) waits until a person approves, then carries on.
@@ -77,7 +77,7 @@ You need a workflow. See [Build a workflow](https://veryfront.com/docs/orchestra
 
 **If Studio says "You started this run, so someone else has to approve it"**, the person who starts a run can't approve it. Ask a teammate to approve it.
 
-**API**
+**REST**
 
 1. Set `PROJECT` to your project's ID ([Find your IDs](https://veryfront.com/docs/authentication/api-keys.md#find-your-ids)): `export PROJECT=<id>`.
 2. Save the **Studio** tab's step 4 code as `approve-refund.ts`.
@@ -122,21 +122,6 @@ curl https://api.veryfront.com/runs/$RUN_ID \
 ```
 
 9. A teammate approves it in Studio (**Studio** tab, steps 10 to 12). An API key can't.
-
-### Try it in a sandbox
-
-```playground
-step: Set PROJECT | export PROJECT=$VERYFRONT_PROJECT_ID
-step: Save the Studio tab's step 4 code as approve-refund.ts | printf '%s\n' 'import { tool } from "veryfront/tool";' 'import { step, waitForApproval, workflow } from "veryfront/workflow";' '' 'const issueRefund = tool({' '  id: "issue-refund",' '  description: "Issue a refund for an amount.",' '  inputSchema: {' '    type: "object",' '    properties: { amount: { type: "number" } },' '    required: ["amount"],' '    additionalProperties: false,' '  },' '  execute: async ({ amount }) => ({ refunded: amount, status: "issued" }),' '});' '' 'export default workflow({' '  id: "approve-refund",' '  description: "Issue a refund once a person approves it.",' '  steps: [' '    waitForApproval("manager-approval", {' '      message: "Approve this refund?",' '      timeout: "24h",' '    }),' '    step("issue-refund", {' '      tool: issueRefund,' '      input: (ctx) => ({ amount: (ctx.input as { amount: number }).amount }),' '    }),' '  ],' '});' > approve-refund.ts
-step: Write it to workflows/approve-refund.ts | jq -n --rawfile content approve-refund.ts '{content: $content}' | curl -X PUT https://api.veryfront.com/projects/$PROJECT/files/workflows%2Fapprove-refund.ts -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" --data-binary @-
-step: Get the project | curl https://api.veryfront.com/projects/$PROJECT -H "Authorization: Bearer $VERYFRONT_API_KEY"
-step: Set PROJECT_ID | export PROJECT_ID=$(curl -s https://api.veryfront.com/projects/$PROJECT -H "Authorization: Bearer $VERYFRONT_API_KEY" | jq -r .id)
-step: Run the workflow | curl -X POST https://api.veryfront.com/runs -H "Authorization: Bearer $VERYFRONT_API_KEY" -H "Content-Type: application/json" -H "Idempotency-Key: approve-refund-1" -d '{ "project_id": "'$PROJECT_ID'", "target": { "type": "workflow", "id": "approve-refund" }, "input": { "amount": 25 } }' | tee run.json
-step: Set RUN_ID | export RUN_ID=$(jq -r .run_id run.json)
-step: Wait until it is waiting | until [ "$(curl -s https://api.veryfront.com/runs/$RUN_ID -H "Authorization: Bearer $VERYFRONT_API_KEY" | jq -r .status)" = waiting ]; do sleep 3; done
-check: curl https://api.veryfront.com/runs/$RUN_ID -H "Authorization: Bearer $VERYFRONT_API_KEY"
-expect: "node_ids":["manager-approval"]
-```
 
 ## With MCP
 
