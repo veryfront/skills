@@ -36,7 +36,7 @@ The [`skills`](https://github.com/vercel-labs/skills) CLI asks which agents to i
 | MCP server | [`.mcp.json`](.mcp.json) | Connects to `https://api.veryfront.com/mcp`, so the agent can work with your Veryfront projects. You sign in with your Veryfront account. |
 | Skill | [`skills/veryfront`](skills/veryfront/SKILL.md) | See below. |
 
-Each agent reads its own manifest: [`.claude-plugin/`](.claude-plugin/plugin.json), [`.codex-plugin/`](.codex-plugin/plugin.json) and [`.cursor-plugin/`](.cursor-plugin/plugin.json).
+Each agent reads its own manifest: [`.claude-plugin/`](.claude-plugin/plugin.json), [`.codex-plugin/`](.codex-plugin/plugin.json) and [`.cursor-plugin/`](.cursor-plugin/plugin.json). Claude Code and Codex read the MCP server from [`.mcp.json`](.mcp.json), Cursor from [`mcp.json`](mcp.json).
 
 ## Skills
 
@@ -45,6 +45,10 @@ Each agent reads its own manifest: [`.claude-plugin/`](.claude-plugin/plugin.jso
 | [`veryfront`](skills/veryfront/SKILL.md) | Sends the agent to the right page of the Veryfront docs and gives it the rules every Veryfront task needs: how to act with or without a terminal, where models come from, and which steps only a person can take. |
 
 The skill carries no docs. Every docs page has a Markdown twin (add `.md` to its URL), and the skill points the agent at [`/docs/llms.txt`](https://veryfront.com/docs/llms.txt), so it stays correct when pages move.
+
+## Releasing
+
+Bump `version` in all four places together: [`skills/veryfront/SKILL.md`](skills/veryfront/SKILL.md), [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) and [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json). Claude Code, Codex and Cursor only update an installed plugin when its version changes.
 
 ## Licence
 

@@ -8,6 +8,11 @@
     "url": "https://veryfront.com"
   },
   "homepage": "https://veryfront.com/docs",
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://veryfront.com/docs",
+  "privacyPolicyUrl": "https://veryfront.com/privacy",
+  "termsOfServiceUrl": "https://veryfront.com/terms",
+  "supportUrl": "https://veryfront.com/imprint",
   "repository": "https://github.com/veryfront/skills",
   "license": "Apache-2.0",
   "keywords": ["veryfront", "agents", "mcp", "deploy"]
