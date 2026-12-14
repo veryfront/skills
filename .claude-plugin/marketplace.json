@@ -1,0 +1,15 @@
+{
+  "name": "veryfront",
+  "description": "Veryfront's plugin for Claude: the Veryfront MCP server and the veryfront skill.",
+  "owner": {
+    "name": "Veryfront",
+    "url": "https://veryfront.com"
+  },
+  "plugins": [
+    {
+      "name": "veryfront",
+      "source": "./",
+      "description": "The Veryfront MCP server and the veryfront skill."
+    }
+  ]
+}

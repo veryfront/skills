@@ -1,14 +1,42 @@
-# Veryfront skills
+# Veryfront plugin and skills
 
-Agent skills for [Veryfront](https://veryfront.com). Install them into Claude Code, Codex, Cursor and other coding agents.
+The [Veryfront](https://veryfront.com) plugin for Claude Code, Codex and Cursor: the Veryfront MCP server, which works with your projects, and the `veryfront` skill, which knows the docs and the rules.
 
 ## Install
+
+**Claude Code**
+
+```text
+/plugin marketplace add veryfront/skills
+/plugin install veryfront@veryfront
+```
+
+Then run `/mcp` and select `plugin:veryfront:veryfront` to sign in.
+
+**Codex**
+
+```bash
+codex plugin marketplace add veryfront/skills
+codex plugin add veryfront@veryfront
+codex mcp login veryfront
+```
+
+**The skill only, in any agent**
 
 ```bash
 npx skills add veryfront/skills
 ```
 
 The [`skills`](https://github.com/vercel-labs/skills) CLI asks which agents to install into. Run `npx skills list` to see what is installed.
+
+## What is in the plugin
+
+| Part | File | What it does |
+| --- | --- | --- |
+| MCP server | [`.mcp.json`](.mcp.json) | Connects to `https://api.veryfront.com/mcp`, so the agent can work with your Veryfront projects. You sign in with your Veryfront account. |
+| Skill | [`skills/veryfront`](skills/veryfront/SKILL.md) | See below. |
+
+Each agent reads its own manifest: [`.claude-plugin/`](.claude-plugin/plugin.json), [`.codex-plugin/`](.codex-plugin/plugin.json) and [`.cursor-plugin/`](.cursor-plugin/plugin.json).
 
 ## Skills
 

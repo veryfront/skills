@@ -1,0 +1,13 @@
+{
+  "name": "veryfront",
+  "description": "Build, run and deploy AI agents and apps on Veryfront: the Veryfront MCP server for your projects, plus a skill that sends the agent to the right docs page and the rules every Veryfront task needs.",
+  "version": "0.5.4",
+  "mcpServers": "../.cursor-mcp.json",
+  "author": {
+    "name": "Veryfront",
+    "url": "https://veryfront.com"
+  },
+  "homepage": "https://veryfront.com/docs",
+  "repository": "https://github.com/veryfront/skills",
+  "skills": "./skills/"
+}
