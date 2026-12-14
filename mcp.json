@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "veryfront": {
+      "url": "https://api.veryfront.com/mcp"
+    }
+  }
+}

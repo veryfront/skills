@@ -1,0 +1,19 @@
+{
+  "name": "veryfront",
+  "displayName": "Veryfront",
+  "version": "0.5.4",
+  "description": "Build, run and deploy AI agents and apps on Veryfront: the Veryfront MCP server for your projects, plus a skill that sends Claude to the right docs page and the rules every Veryfront task needs.",
+  "author": {
+    "name": "Veryfront",
+    "url": "https://veryfront.com"
+  },
+  "homepage": "https://veryfront.com/docs",
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://veryfront.com/docs",
+  "privacyPolicyUrl": "https://veryfront.com/privacy",
+  "termsOfServiceUrl": "https://veryfront.com/terms",
+  "supportUrl": "https://veryfront.com/imprint",
+  "repository": "https://github.com/veryfront/skills",
+  "license": "Apache-2.0",
+  "keywords": ["veryfront", "agents", "mcp", "deploy"]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "veryfront",
+  "version": "0.5.4",
+  "description": "Build, run and deploy AI agents and apps on Veryfront: the Veryfront MCP server for your projects, plus a skill that sends the agent to the right docs page and the rules every Veryfront task needs.",
+  "author": {
+    "name": "Veryfront",
+    "url": "https://veryfront.com"
+  },
+  "homepage": "https://veryfront.com/docs",
+  "repository": "https://github.com/veryfront/skills",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Veryfront",
+    "shortDescription": "Build and deploy AI agents on Veryfront",
+    "longDescription": "Work with your Veryfront projects from Codex: create projects, edit files, run agents and deploy, through the Veryfront MCP server. The veryfront skill points Codex at the right docs page for each task.",
+    "defaultPrompt": "List my Veryfront projects.",
+    "developerName": "Veryfront",
+    "category": "Coding",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://veryfront.com"
+  }
+}
