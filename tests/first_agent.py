@@ -13,6 +13,10 @@ for page in ("agent-setup", "start/first-agent", "help/errors"):
 for flag in ("--cloud", "--no-cloud"):
     assert f"`{flag}`" in skill, f"Missing explicit model choice: {flag}"
 
+verification = skill.partition("## Rules")[2]
+for marker in ("calculator", "RunFinished", "RunError"):
+    assert marker in verification, f"Missing headless verification guidance: {marker}"
+
 version = re.search(r'^  version: "([^"]+)"$', skill, re.MULTILINE)
 assert version, "Missing skill version"
 for client in ("claude", "codex", "cursor"):

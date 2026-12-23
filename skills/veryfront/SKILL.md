@@ -55,9 +55,10 @@ For other tasks, find the page in an index.
 
 1. Prompts never reach you: pass every choice as a flag (`--template ai-agent`, `pull --yes`). If a
    choice has no flag, ask the user.
-2. Choose the model path explicitly for both `init` and `dev`. Use `--cloud` with a signed-in
-   account and linked project, or `--no-cloud` with a provider key such as `OPENAI_API_KEY`.
-   Follow the setup guide for prerequisites. Never ask for a secret in chat.
+2. Choose the model path explicitly for both `init` and `dev`. With `--cloud`, authenticate
+   first. `init` links a new Cloud project and `dev` syncs source to preview. For local work
+   with a provider key such as `OPENAI_API_KEY`, use `--no-cloud`. Follow the setup guide for
+   prerequisites. Never ask for a secret in chat.
 3. Take model ids from the live catalog.
 4. Connect apps the way the user works: in a terminal, `npx veryfront integration connect <app>
    --project <slug>`, then the user approves in the browser; in a chat, the Connect card. Never tell a
@@ -68,6 +69,7 @@ For other tasks, find the page in an index.
    `VERYFRONT_API_TOKEN` is deprecated: do not set it or tell users to.
 7. Cloud commands and gateway evals need a linked project: `pull` or `push` writes
    `.veryfront/project.json`, or set `VERYFRONT_PROJECT_SLUG`. `veryfront.json` is legacy.
-8. Verify before you report. For a first agent without a browser, use the quickstart's local
-   request. Check the tool result and the assistant's answer. Report any run error and say what
-   you could not check. Never invent a key, id or URL.
+8. Verify before you report. To check the Code quickstart without a browser, send its
+   calculator question in the local request, replacing any sample greeting. Check the tool
+   result, the assistant's answer and `RunFinished`. Report any `RunError` even on HTTP 200.
+   Say what you could not check. Never invent a key, id or URL.
