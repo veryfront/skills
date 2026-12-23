@@ -15,6 +15,8 @@ metadata:
 
 # Veryfront
 
+In a Veryfront project, read `AGENTS.md` at the project root first.
+
 The docs are the source of truth. Read the page for the task before you act: the CLI, the models
 and the docs change every week, so do not work from memory.
 
@@ -29,16 +31,16 @@ Keep the environment the user started in. For staging, use `veryfront.org` and
 | Follow the Code quickstart | https://veryfront.com/docs/start/first-agent.md |
 | Diagnose a setup, model, connection or credit error | https://veryfront.com/docs/help/errors.md |
 
-For other tasks, find the page in an index.
+For other tasks, find the page in the relevant index.
 
-1. Start at the index you need, not the whole site. Framework files (agents, tools, skills, memory,
-   workflows, evals in code): https://veryfront.com/docs/code/llms.txt. CLI commands, MCP tools,
-   REST and the SDK: https://veryfront.com/docs/reference/llms.txt. Anything else, such as Studio
-   and Cloud: https://veryfront.com/docs/llms.txt, which lists the guides and links every index.
-2. Read the page as Markdown: add `.md` to its URL. Do its "Before you start" steps first.
-3. In a Veryfront project, read `AGENTS.md` at the project root first.
-4. If the guides do not answer it, open the Code or API Reference index before you answer. If the
-   docs still do not cover it, say so. Do not fill the gap from memory.
+- Framework files (agents, tools, skills, memory, workflows, evals in code) — https://veryfront.com/docs/code/llms.txt
+- CLI commands, MCP tools, REST and the SDK — https://veryfront.com/docs/reference/llms.txt
+- Everything else, including Studio and Cloud — https://veryfront.com/docs/llms.txt
+
+For every task, read the page as Markdown (append `.md` if missing) and do its
+"Before you start" steps first. If the guides do not answer the question, open the
+Code or API Reference index before you answer. If the docs still do not cover it,
+say so. Do not fill the gap from memory.
 
 ## Choose how to act
 

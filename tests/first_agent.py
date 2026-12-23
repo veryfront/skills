@@ -6,6 +6,11 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 skill = (root / "skills/veryfront/SKILL.md").read_text(encoding="utf-8")
+before_routes = skill.partition("https://veryfront.com/docs/agent-setup.md")[0]
+assert "read `AGENTS.md` at the project root first" in before_routes, (
+    "Project instructions must precede first-agent routing"
+)
+
 for page in ("agent-setup", "start/first-agent", "help/errors"):
     url = f"https://veryfront.com/docs/{page}.md"
     assert url in skill, f"Missing first-agent route: {url}"
