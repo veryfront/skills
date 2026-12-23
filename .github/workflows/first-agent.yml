@@ -1,0 +1,16 @@
+name: First agent
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  onboarding:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check first-agent routing and plugin metadata
+        run: python3 tests/first_agent.py

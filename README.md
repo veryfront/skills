@@ -27,6 +27,9 @@ codex mcp login veryfront
 npx skills add veryfront/skills
 ```
 
+For the latest first-agent instructions, install the standalone skill from this repository.
+Existing plugin installations pick up skill changes when the next plugin version ships.
+
 The [`skills`](https://github.com/vercel-labs/skills) CLI asks which agents to install into. Run `npx skills list` to see what is installed.
 
 ## What is in the plugin
